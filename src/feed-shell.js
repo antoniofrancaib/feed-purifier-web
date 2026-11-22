@@ -20,20 +20,23 @@ document.addEventListener('click',event=>{
   render(true);
 });
 window.addEventListener('popstate',()=>isFeedRoute(location.pathname) ? render(true) : location.reload());
-const theme = document.querySelector('#theme-button');
+const themeSwitch = document.querySelector('#theme-switch');
+const themeButtons = [...(themeSwitch?.querySelectorAll('[data-theme-value]') || [])];
 const system = matchMedia('(prefers-color-scheme: dark)');
 let selected;
 try { selected = localStorage.getItem('knowledge-theme'); } catch {}
 function setTheme(value) {
-  document.documentElement.dataset.theme = value;
-  theme.setAttribute('aria-label',value === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  theme.title = theme.getAttribute('aria-label');
+  const mode = value === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = mode;
+  for (const btn of themeButtons) btn.setAttribute('aria-pressed', String(btn.dataset.themeValue === mode));
 }
 setTheme(selected || (system.matches ? 'dark' : 'light'));
-theme.addEventListener('click',()=>{
-  selected = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+themeSwitch?.addEventListener('click', event => {
+  const btn = event.target.closest('[data-theme-value]');
+  if (!btn) return;
+  selected = btn.dataset.themeValue === 'dark' ? 'dark' : 'light';
   setTheme(selected);
-  try {localStorage.setItem('knowledge-theme',selected);} catch {}
+  try { localStorage.setItem('knowledge-theme', selected); } catch {}
 });
 system.addEventListener('change',e=>{if(!selected) setTheme(e.matches ? 'dark' : 'light');});
 render();

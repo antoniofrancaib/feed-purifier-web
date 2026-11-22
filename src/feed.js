@@ -34,9 +34,7 @@ async function loadFeed() {
 }
 const itemURL = item => `/item/${item.id}`;
 function actions(item, full = false) {
-  if (PUBLIC) return full ? `<div class="f-actions">${external(item.url,openLabel(item),'f-btn primary')}</div>` : '';
-  const s = choice(item.id);
-  return `<div class="f-actions">${full ? external(item.url, openLabel(item), 'f-btn primary') : ''}${[['valuable','✓','Valuable'],['dismissed','×','Not for me'],['queued','+','Save'],['read','✓','Read']].map(([key, symbol, label]) => `<button type="button" class="f-btn ${full ? '' : 'quiet'}" data-feed-action="${key}" data-id="${item.id}" aria-pressed="${Boolean(s[key])}"><span aria-hidden="true">${symbol}</span> ${key === 'queued' && s[key] ? 'Saved' : label}</button>`).join('')}</div>`;
+  return full ? `<div class="f-actions">${external(item.url,openLabel(item),'f-btn primary')}</div>` : '';
 }
 function media(item) {
   const concept = isConcept(item);
@@ -63,13 +61,14 @@ const icons = {
  news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h5v5H7zM15 8h3M15 12h3M7 16h11"/>',
  video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>',
  audio:'<path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/>',
- playlists:'<path d="M3 5h15M3 10h15M3 15h7m4-1 7 4-7 4Z"/>',
- library:'<path d="M4 4h4v16H4zM11 4h4v16h-4zM18 4l3 15"/>'
+ playlists:'<path d="M3 5h15M3 10h15M3 15h7m4-1 7 4-7 4Z"/>'
 };
 function header(page) {
   const active = {'/today':'/home','/':'/home','/watch':'/video'}[page] || page;
-  const libraryURL = PUBLIC ? `${OWNER_ORIGIN}/library` : '/library';
-  document.querySelector('#library-navigation').innerHTML = [...['home','news','video','audio','playlists'].map(key=>['/'+key,key]),[libraryURL,'library']].map(([url,key]) => `<a data-library-link class="header-link${active === url ? ' is-current' : ''}${key === 'library' ? ' f-nav-library' : ''}" href="${url}"${active === url ? ' aria-current="page"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg><span>${key[0].toUpperCase()+key.slice(1)}</span></a>`).join('');
+  document.querySelector('#library-navigation').innerHTML = ['home','news','video','audio','playlists'].map(key => {
+    const url = '/' + key;
+    return `<a data-library-link class="header-link${active === url ? ' is-current' : ''}" href="${url}"${active === url ? ' aria-current="page"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg><span>${key[0].toUpperCase()+key.slice(1)}</span></a>`;
+  }).join('');
   document.querySelector('#subject-navigation').innerHTML = `<form class="f-global-search" data-feed-search role="search"><label class="sr-only" for="feed-search">Search this section</label><input id="feed-search" name="q" type="search" value="${esc(new URLSearchParams(location.search).get('q') || '')}" placeholder="Search"><button type="submit" aria-label="Search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form>`;
   document.querySelector('#notebook-footer').innerHTML = `<span class="f-footer-links">${external('https://github.com/antoniofrancaib/feed-purifier-web','GitHub')}${link('/editions','Archive')}</span>`;
 }

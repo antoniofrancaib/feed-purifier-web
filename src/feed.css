@@ -6,14 +6,12 @@
 .feed-mode .brand { font-size:29px; font-weight:650; letter-spacing:-1px; gap:0; }
 .f-stop { color:#df4927; }
 .feed-mode .notebook-tools { margin-left:auto; }
-.feed-mode .theme-button { min-height:44px; min-width:44px; }
 .feed-mode #library-navigation { display:flex; flex-direction:column; position:fixed; top:94px; left:16px; width:174px; gap:5px; overflow:auto; max-height:calc(100dvh - 116px); }
 .feed-mode .header-link { display:flex; align-items:center; gap:16px; min-height:44px; padding:10px 16px; border:0; border-radius:6px; color:var(--secondary); font-size:13px; line-height:1.4; text-decoration:none; }
 .feed-mode .header-link:hover { background:var(--f-wash); color:var(--ink); }
 .feed-mode .header-link.is-current { color:var(--ink); background:var(--f-wash); font-weight:600; }
 .feed-mode .header-link svg { flex-shrink:0; }
-.feed-mode .f-nav-library { margin-top:22px; }
-.f-global-search { position:fixed; top:16px; left:248px; width:min(540px,calc(100% - 350px)); height:40px; display:flex; z-index:21; }
+.f-global-search { position:fixed; top:16px; left:248px; width:min(540px,calc(100% - 390px)); height:40px; display:flex; z-index:21; }
 .f-global-search input { border:1px solid var(--line); border-radius:6px 0 0 6px; background:var(--canvas); color:var(--ink); width:100%; min-width:0; padding:0 15px; font:14px Inter,sans-serif; }
 .f-global-search button { display:grid; place-items:center; width:52px; flex-shrink:0; border:1px solid var(--line); border-left:0; border-radius:0 6px 6px 0; background:var(--f-wash); color:var(--ink); }
 .feed-mode .notebook-shell > main { width:auto; max-width:none; padding:0; margin-left:214px; min-height:calc(100dvh - 150px); }
@@ -124,7 +122,7 @@
  .feed-mode .header-link svg { width:21px; height:21px; }
  .feed-mode .notebook-shell > main,.feed-mode .notebook-footer { margin-left:84px; }
  .feed-mode .notebook-header { padding-inline:20px; }
- .f-global-search { left:132px; width:calc(100% - 210px); }
+ .f-global-search { left:120px; width:calc(100% - 250px); }
  .f-card-grid { gap:28px 18px; }
  .f-reading-grid { grid-template-columns:minmax(0,1fr); gap:0; }
  .f-card h2 { font-size:14px; }
@@ -134,14 +132,14 @@
  .feed-mode .notebook-shell { padding-top:62px; padding-bottom:68px; }
  .feed-mode .notebook-header { height:62px; min-height:62px; padding-inline:14px; }
  .feed-mode .brand { font-size:25px; }
- .f-global-search { left:91px; top:12px; width:calc(100% - 150px); height:38px; }
+ .f-global-search { left:80px; top:12px; width:calc(100% - 186px); height:38px; }
  .f-global-search input { font-size:16px; padding-inline:11px; }
  .f-global-search button { width:37px; }
- .feed-mode .theme-button { min-width:32px; width:32px; padding:0; }
- .feed-mode #library-navigation { position:fixed; inset:auto 0 0; width:100%; height:65px; max-height:none; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); align-items:stretch; gap:0; padding:4px 4px max(4px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--canvas); z-index:30; overflow:visible; }
+ .feed-mode .theme-switch { gap:1px; padding:2px; }
+ .feed-mode .theme-switch button { padding:4px 7px; font-size:11px; }
+ .feed-mode #library-navigation { position:fixed; inset:auto 0 0; width:100%; height:65px; max-height:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; gap:0; padding:4px 4px max(4px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--canvas); z-index:30; overflow:visible; }
  .feed-mode .header-link { width:auto; min-height:48px; font-size:9px; padding:5px 1px; border-radius:4px; }
  .feed-mode .header-link svg { width:19px; height:19px; }
- .feed-mode .f-nav-library { margin:0; }
  .feed-mode .notebook-shell > main,.feed-mode .notebook-footer { margin-left:0; }
  .f-browse { padding:22px 16px 36px; }
  .f-page-head { margin-bottom:15px; }
@@ -170,4 +168,4 @@
  .f-notice { margin-inline:16px; }
  .feed-mode .notebook-footer { padding:20px 16px; }
 }
-@media(prefers-reduced-motion:reduce) { .f-media img { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .f-media img, .theme-switch button { transition:none; } }
