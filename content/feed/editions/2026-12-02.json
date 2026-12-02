@@ -5,6 +5,8 @@
   "nextAt": "2026-12-06T05:00:00+01:00",
   "collections": {
     "home": [
+      "356853e4db934db28d85",
+      "d5764ee3d06ac915983f",
       "48f2e658fc35ddc50940",
       "a038dafb3505c5511e81",
       "8af7a01a0b185e3db2c8",
@@ -12,6 +14,7 @@
       "3c3bfa327de006380ea5",
       "dcb164d12c394efa09a5",
       "19472db6d6f483d54752",
+      "0c715b98f7c82532f46d",
       "15e85dbc083da1ca6798",
       "0ada1934a0788fbd57ad",
       "dc7f9a942c672c46b399",
@@ -27,6 +30,7 @@
       "8d63c4def3b0a2a71d28"
     ],
     "news": [
+      "7137582ce07d7867c8bf",
       "055d22012f22f68eac1f",
       "70b6fccd03ecd5440255",
       "2c2565a4569932ca6d4b",
@@ -36,12 +40,11 @@
       "e749e139d9a21d1af411",
       "214e87696ea32a60418a",
       "8865f1872d6a4d13141e",
-      "86a440ff410756a139d0",
-      "0c715b98f7c82532f46d",
       "dfa0b937d567023b2982",
       "e652a8cea99648519480"
     ],
     "papers": [
+      "fe4de586d7e8aeb44496",
       "749e64eba150975d7009",
       "2a867ddc67a2701bbc59",
       "2d90e5b8155983c0da92",
@@ -105,6 +108,42 @@
     ]
   },
   "items": [
+    {
+      "id": "356853e4db934db28d85",
+      "url": "https://www.openprotein.ai/publications/predicting-conformational-ensembles-underlying-function/",
+      "title": "Gibbs: predicting conformational ensembles underlying function",
+      "lane": "x",
+      "format": "Article",
+      "section": "canon",
+      "minutes": 12,
+      "readingTimeBasis": "estimate",
+      "source": "openprotein.ai",
+      "by": "OpenProtein.AI",
+      "published": "",
+      "why": "OpenProtein.AI introduces Gibbs, a model that predicts the range of shapes a protein can take at different temperatures, and compares its predictions with simulations and experimental measurements.",
+      "description": "OpenProtein.AI introduces Gibbs, a model that predicts the range of shapes a protein can take at different temperatures, and compares its predictions with simulations and experimental measurements.",
+      "image": "https://www.openprotein.ai/blog/predicting-conformational-ensembles-underlying-function/og-image.png",
+      "evidenceBasis": "First-party report; publication day not listed",
+      "links": []
+    },
+    {
+      "id": "d5764ee3d06ac915983f",
+      "url": "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/",
+      "title": "Measuring how AI agents handle everyday wet-lab science",
+      "lane": "x",
+      "format": "Article",
+      "section": "canon",
+      "minutes": 11,
+      "readingTimeBasis": "page",
+      "source": "openai.com",
+      "by": "OpenAI and Ligo Biosciences",
+      "published": "2026-11-06",
+      "why": "OpenAI and Ligo use 100 everyday lab tasks to test how agents interpret experimental data. The evaluation documents cases where models draw conclusions the evidence does not support.",
+      "description": "OpenAI and Ligo use 100 everyday lab tasks to test how agents interpret experimental data. The evaluation documents cases where models draw conclusions the evidence does not support.",
+      "image": "https://images.ctfassets.net/kftzwdyauwt9/3lNbSQIg31Dg9aBrUjuQMI/131fea8d534499ca30f7a9f880269d74/biobasicsbench-social.png?w=1600&h=900&fit=fill",
+      "evidenceBasis": "Publisher evaluation and dated OpenAI Research listing",
+      "links": []
+    },
     {
       "id": "48f2e658fc35ddc50940",
       "url": "https://news.mit.edu/2026/lung-cancers-can-use-two-different-mechanisms-evade-kras-inhibiting-drugs-0930",
@@ -231,6 +270,25 @@
       "published": "2023-06-23",
       "why": "Overview of LLM-powered autonomous agents with the model as controller, describing components of planning with subgoals and reflection, short- and long-term memory, and tool use through external APIs.",
       "description": "Overview of LLM-powered autonomous agents with the model as controller, describing components of planning with subgoals and reflection, short- and long-term memory, and tool use through external APIs.",
+      "evidenceBasis": "Publisher feed excerpt",
+      "audioSuitable": false,
+      "links": []
+    },
+    {
+      "id": "0c715b98f7c82532f46d",
+      "url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
+      "title": "How to Optimize NVFP4 Attention on NVIDIA RTX Blackwell Through Register Recycling",
+      "lane": "ai",
+      "format": "Article",
+      "section": "fresh",
+      "minutes": 12,
+      "readingTimeBasis": "page",
+      "source": "developer.nvidia.com",
+      "by": "Atharva Joshi",
+      "published": "2026-11-25",
+      "why": "NVIDIA article on optimizing NVFP4 attention on RTX Blackwell GPUs through register recycling, addressing attention as an inference bottleneck for world foundation models with long sequences.",
+      "description": "NVIDIA article on optimizing NVFP4 attention on RTX Blackwell GPUs through register recycling, addressing attention as an inference bottleneck for world foundation models with long sequences.",
+      "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/10/floating-cubes-660x370.png",
       "evidenceBasis": "Publisher feed excerpt",
       "audioSuitable": false,
       "links": []
@@ -483,6 +541,29 @@
       "links": []
     },
     {
+      "id": "7137582ce07d7867c8bf",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "title": "We Must Pace the Frontier, Part 2",
+      "lane": "ai",
+      "format": "Article",
+      "section": "fresh",
+      "minutes": 22,
+      "readingTimeBasis": "page",
+      "source": "darioamodei.com",
+      "by": "Dario Amodei",
+      "published": "2026-11-30",
+      "why": "Dario Amodei says Anthropic delayed its next frontier pretraining run by at least six weeks to improve model security. He also proposes rules for testing and external audits.",
+      "description": "Dario Amodei says Anthropic delayed its next frontier pretraining run by at least six weeks to improve model security. He also proposes rules for testing and external audits.",
+      "image": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2/opengraph-image?31ae5ca1f2759cab=",
+      "evidenceBasis": "Publication date and account of the decision from Dario Amodei",
+      "links": [
+        {
+          "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+          "label": "Independent reporting · Ars Technica"
+        }
+      ]
+    },
+    {
       "id": "055d22012f22f68eac1f",
       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
       "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
@@ -658,44 +739,6 @@
       "links": []
     },
     {
-      "id": "86a440ff410756a139d0",
-      "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
-      "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
-      "lane": "ai",
-      "format": "Article",
-      "section": "fresh",
-      "minutes": 4,
-      "readingTimeBasis": "page",
-      "source": "arstechnica.com",
-      "by": "Kyle Orland",
-      "published": "2026-11-30",
-      "why": "Ars Technica reports why Anthropic paused its next frontier training run and what the company says it wants to measure before restarting.",
-      "description": "Ars Technica reports why Anthropic paused its next frontier training run and what the company says it wants to measure before restarting.",
-      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg",
-      "evidenceBasis": "Publisher feed excerpt",
-      "audioSuitable": false,
-      "links": []
-    },
-    {
-      "id": "0c715b98f7c82532f46d",
-      "url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
-      "title": "How to Optimize NVFP4 Attention on NVIDIA RTX Blackwell Through Register Recycling",
-      "lane": "ai",
-      "format": "Article",
-      "section": "fresh",
-      "minutes": 12,
-      "readingTimeBasis": "page",
-      "source": "developer.nvidia.com",
-      "by": "Atharva Joshi",
-      "published": "2026-11-25",
-      "why": "NVIDIA article on optimizing NVFP4 attention on RTX Blackwell GPUs through register recycling, addressing attention as an inference bottleneck for world foundation models with long sequences.",
-      "description": "NVIDIA article on optimizing NVFP4 attention on RTX Blackwell GPUs through register recycling, addressing attention as an inference bottleneck for world foundation models with long sequences.",
-      "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/10/floating-cubes-660x370.png",
-      "evidenceBasis": "Publisher feed excerpt",
-      "audioSuitable": false,
-      "links": []
-    },
-    {
       "id": "dfa0b937d567023b2982",
       "url": "https://news.mit.edu/2026/many-languages-one-common-neural-code-1123",
       "title": "Many languages, one common neural code",
@@ -731,6 +774,24 @@
       "image": "https://news.mit.edu/sites/default/files/images/202611/MIT-AnalogOptimize-01-Press.jpg",
       "evidenceBasis": "Publisher feed excerpt",
       "audioSuitable": false,
+      "links": []
+    },
+    {
+      "id": "fe4de586d7e8aeb44496",
+      "url": "https://papers.ligo.bio/protein-folding",
+      "title": "AI Agents Are Closer to Protein Folding Than They Appear",
+      "lane": "x",
+      "format": "Paper",
+      "section": "canon",
+      "minutes": 18,
+      "readingTimeBasis": "estimate",
+      "source": "papers.ligo.bio",
+      "by": "Ligo Biosciences",
+      "published": "",
+      "why": "Ligo tests three coding agents on protein structure prediction tasks to see where they fall short. The authors also give their outlook for how quickly the gap could close.",
+      "description": "Ligo tests three coding agents on protein structure prediction tasks to see where they fall short. The authors also give their outlook for how quickly the gap could close.",
+      "image": "https://papers.ligo.bio/protein-folding/preview.png",
+      "evidenceBasis": "Author-hosted benchmark and perspective; dated December 2026",
       "links": []
     },
     {
@@ -1890,5 +1951,25 @@
       ]
     }
   ],
-  "earlier": []
+  "earlier": [
+    {
+      "id": "86a440ff410756a139d0",
+      "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/",
+      "title": "Anthropic delays AI model training to address safety, \"self improvement\" concerns",
+      "lane": "ai",
+      "format": "Article",
+      "section": "fresh",
+      "minutes": 4,
+      "readingTimeBasis": "page",
+      "source": "arstechnica.com",
+      "by": "Kyle Orland",
+      "published": "2026-11-30",
+      "why": "Ars Technica reports why Anthropic paused its next frontier training run and what the company says it wants to measure before restarting.",
+      "description": "Ars Technica reports why Anthropic paused its next frontier training run and what the company says it wants to measure before restarting.",
+      "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg",
+      "evidenceBasis": "Publisher feed excerpt",
+      "audioSuitable": false,
+      "links": []
+    }
+  ]
 }
