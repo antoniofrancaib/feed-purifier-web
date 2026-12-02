@@ -2,15 +2,15 @@
 
 A collection of reading, research and media for AI, biology and the space between them.
 
-Home contains articles and concepts. News follows research developments. Video,
-Audio and Playlists provide separate media collections, refreshed every four days.
-The Paper interface uses compact navigation, search and topic filters.
+Home contains articles, News follows research and technology developments,
+Papers collects primary research, and Topics explains concepts. Video groups
+full YouTube videos, courses and podcasts. All five refresh every four days.
 
 This is the public frontend. Library, the curator's feedback, saved items,
 reading history and original knowledge archive belong to a separate private
 application; direct requests to `/library` redirect there. Public visitors
 can browse without an account; this deployment contains no write API.
-Home and News include short descriptions and approximate reading times. The
+Reading cards include short descriptions and approximate reading times. The
 footer contains GitHub and Archive; source administration and settings stay private.
 
 ## Develop

@@ -1206,7 +1206,7 @@
       "source": "youtube.com",
       "by": "UC Berkeley EECS",
       "published": "2023-04-20",
-      "why": "John Schulman - Reinforcement Learning from Human Feedback: Progress and Challenges",
+      "why": "John Schulman discusses reinforcement learning from human feedback, hallucination and the limits of behaviour cloning.",
       "image": "https://i.ytimg.com/vi/hhiLw5Q_UFg/hqdefault.jpg",
       "evidenceBasis": "HackerTube video metadata; transcript not reviewed",
       "durationSeconds": 3812,

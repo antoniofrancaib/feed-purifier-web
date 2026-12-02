@@ -169,3 +169,10 @@
  .feed-mode .notebook-footer { padding:20px 16px; }
 }
 @media(prefers-reduced-motion:reduce) { .f-media img, .theme-switch button { transition:none; } }
+
+.f-video-index { display:flex; flex-wrap:wrap; gap:8px 20px; margin:0 0 25px; font-size:13px; }
+.f-video-index a { color:var(--secondary); text-underline-offset:4px; }
+.f-video-shelf { scroll-margin-top:88px; }
+.f-video-shelf + .f-video-shelf { margin-top:40px; padding-top:24px; border-top:1px solid var(--line); }
+.f-video-shelf > h2 { margin:0 0 17px; font-size:17px; font-weight:600; letter-spacing:-.2px; }
+.f-video-shelf .f-card-description { margin-bottom:7px; overflow-wrap:anywhere; }

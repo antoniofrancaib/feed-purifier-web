@@ -21,6 +21,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/papers",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/topics",
+      "destination": "/index.html"
+    },
+    {
       "source": "/video",
       "destination": "/index.html"
     },

@@ -1,4 +1,4 @@
-import { LANES, REASONS, safeURL, filterItems, readingTime } from './feed-schema.js';
+import { COLLECTIONS, LANES, REASONS, VIDEO_GROUPS, safeURL, filterItems, readingTime, videoGroup } from './feed-schema.js';
 import { FeedbackSync } from './feed-sync.js';
 import { isConcept, formatLabel, openLabel, libraryItems, collectionItems, cardSummary } from './feed-catalogue.js';
 const PUBLIC = globalThis.FEED_PUBLIC === true;
@@ -24,7 +24,7 @@ const sync = PUBLIC ? {ready:Promise.resolve(),doc:{outbox:[],conflicts:[]},stat
 });
 const editions = new Map();
 const choice = id => state[id] || {};
-export const isFeedRoute = path => /^\/(?:home|today|news|video|watch|audio|playlists|library|canon|queue|cut|sources|taste|editions(?:\/\d{4}-\d{2}-\d{2})?|item\/[a-z0-9-]+)?\/?$/.test(path);
+export const isFeedRoute = path => /^\/(?:home|today|news|papers|topics|video|watch|audio|playlists|library|canon|queue|cut|sources|taste|editions(?:\/\d{4}-\d{2}-\d{2})?|item\/[a-z0-9-]+)?\/?$/.test(path);
 const json = async path => { const r = await fetch(path, {cache:'no-cache'}); if (!r.ok || !r.headers.get('content-type')?.includes('json')) throw new Error('Feed unavailable'); return r.json(); };
 async function loadFeed() {
   if (!loading) loading = Promise.all(['/feed-data/latest.json','/feed-data/index.json',...(!PUBLIC ? ['/feed-data/sources.json','/feed-data/taste.json'] : [])].map(json)).then(values => {
@@ -52,20 +52,21 @@ const displayTime = item => item.format === 'Playlist' ? (item.videoCount ? `${i
 function card(item, withDescription = false) {
   const isMedia = ['Video','Audio','Playlist'].includes(item.format);
   const stamp = duration(item);
+  const summary = withDescription ? cardSummary(item) : '';
   return `<article class="f-item f-card${isMedia ? ' f-video' : ''}${!isMedia && !isConcept(item) && !item.image ? ' f-text-card' : ''}${choice(item.id).read ? ' muted' : ''}" data-feed-item="${item.id}">
     <a class="f-card-image" href="${esc(safeURL(item.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(openLabel(item) + ' ' + item.title)}">${media(item)}${stamp ? `<span class="f-duration">${stamp}</span>` : ''}</a>
-    <div class="f-card-body"><h2>${external(item.url,esc(item.title))}</h2>${withDescription ? `<p class="f-card-description">${esc(cardSummary(item))}</p>` : ''}<div class="f-card-source" title="${esc(item.by || item.source)}">${esc(item.by || item.source)}</div><div class="f-card-meta">${lane(item.lane)}<span>${esc(formatLabel(item))}</span>${!isMedia ? `<span class="f-reading-time" title="${item.readingTimeBasis === 'page' ? 'Estimated from page length at 220 words per minute' : 'Approximate reading time; full text was not available to measure'}">${readingTime(item.minutes)} read</span>` : ''}${item.published ? `<time datetime="${esc(item.published)}">${formatDate(item.published)}</time>` : ''}${link(itemURL(item),'Details','f-card-details')}</div>${actions(item)}</div></article>`;
+    <div class="f-card-body"><h2>${external(item.url,esc(item.title))}</h2>${summary && (!isMedia || (item.description && summary !== item.title)) ? `<p class="f-card-description">${esc(summary)}</p>` : ''}<div class="f-card-source" title="${esc(item.by || item.source)}">${esc(item.by || item.source)}</div><div class="f-card-meta">${lane(item.lane)}<span>${esc(formatLabel(item))}</span>${!isMedia ? `<span class="f-reading-time" title="${item.readingTimeBasis === 'page' ? 'Estimated from page length at 220 words per minute' : 'Approximate reading time; full text was not available to measure'}">${readingTime(item.minutes)} read</span>` : ''}${item.published ? `<time datetime="${esc(item.published)}">${formatDate(item.published)}</time>` : ''}${link(itemURL(item),'Details','f-card-details')}</div>${actions(item)}</div></article>`;
 }
 const icons = {
  home:'<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',
  news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h5v5H7zM15 8h3M15 12h3M7 16h11"/>',
- video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>',
- audio:'<path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="12" width="4" height="8" rx="2"/><rect x="17" y="12" width="4" height="8" rx="2"/>',
- playlists:'<path d="M3 5h15M3 10h15M3 15h7m4-1 7 4-7 4Z"/>'
+ papers:'<path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6m-6 4h6"/>',
+ topics:'<path d="m12 3 9 9-9 9-9-9 9-9Z"/><circle cx="12" cy="12" r="2"/>',
+ video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>'
 };
 function header(page) {
-  const active = {'/today':'/home','/':'/home','/watch':'/video'}[page] || page;
-  document.querySelector('#library-navigation').innerHTML = ['home','news','video','audio','playlists'].map(key => {
+  const active = page === '/today' ? '/home' : page;
+  document.querySelector('#library-navigation').innerHTML = COLLECTIONS.map(key => {
     const url = '/' + key;
     return `<a data-library-link class="header-link${active === url ? ' is-current' : ''}" href="${url}"${active === url ? ' aria-current="page"' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[key]}</svg><span>${key[0].toUpperCase()+key.slice(1)}</span></a>`;
   }).join('');
@@ -84,9 +85,16 @@ function filterURL(key, value) {
   value === 'all' || !value ? p.delete(key) : p.set(key, value);
   return location.pathname + (p.size ? '?' + p : '');
 }
-function filters(items) {
+function filters(items, page) {
   const params = new URLSearchParams(location.search), selected = params.get('lane') || 'all';
-  return `<div class="f-toolbar"><nav class="f-lanes" aria-label="Topic">${[['all','All'],...Object.entries(LANES)].map(([id,label]) => `<a data-library-link href="${esc(filterURL('lane',id))}"${id === selected ? ' aria-current="true"' : ''}>${label}</a>`).join('')}</nav>${new Set(items.map(i=>i.format)).size > 1 ? `<select id="feed-format" aria-label="Format"><option value="all">All formats</option>${[...new Set(items.map(i=>i.format))].sort().map(f=>`<option${params.get('format') === f ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select>` : ''}</div>`;
+  return `<div class="f-toolbar"><nav class="f-lanes" aria-label="Field">${[['all','All'],...Object.entries(LANES)].map(([id,label]) => `<a data-library-link href="${esc(filterURL('lane',id))}"${id === selected ? ' aria-current="true"' : ''}>${label}</a>`).join('')}</nav>${page !== '/video' && new Set(items.map(i=>i.format)).size > 1 ? `<select id="feed-format" aria-label="Format"><option value="all">All formats</option>${[...new Set(items.map(i=>i.format))].sort().map(f=>`<option${params.get('format') === f ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select>` : ''}</div>`;
+}
+const noMatches = '<div class="f-empty"><h2>No matches.</h2><p>Try another search or field.</p></div>';
+function videoView(items) {
+  const shelves = Object.entries(VIDEO_GROUPS).map(([group,label])=>({group,label,rows:items.filter(item=>videoGroup(item) === group)})).filter(shelf=>shelf.rows.length);
+  if (!shelves.length) return noMatches;
+  return (shelves.length > 1 ? `<nav class="f-video-index" aria-label="Video sections">${shelves.map(({group,label})=>`<a href="#${group}">${label}</a>`).join('')}</nav>` : '')
+    + shelves.map(({group,label,rows})=>`<section class="f-video-shelf" id="${group}" aria-labelledby="f-heading-${group}"><h2 id="f-heading-${group}">${label}</h2><div class="f-card-grid">${rows.map(item=>card(item,true)).join('')}</div></section>`).join('');
 }
 const formatDate = value => {
   const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
@@ -121,7 +129,7 @@ export async function renderFeed(main, current = () => true) {
   document.body.dataset.page = 'feed';
   document.body.classList.add('feed-mode');
   const path = location.pathname.replace(/\/$/, '') || '/home';
-  const route = {'/today':'/home','/watch':'/video'}[path] || path;
+  const route = {'/today':'/home','/watch':'/video','/audio':'/video','/playlists':'/video'}[path] || path;
   header(route.startsWith('/item/') || /^\/editions\//.test(route) ? '/today' : route);
   try { await loadFeed(); await sync.ready; } catch {
     if (current()) main.innerHTML = '<div class="f-settings"><h1 tabindex="-1">Your edition couldn’t load</h1><p>Please reload to try again.</p></div>';
@@ -154,14 +162,15 @@ export async function renderFeed(main, current = () => true) {
     const archived = /^\/editions\//.test(route);
     const page = archived ? '/home' : route;
     const key = page.slice(1);
-    const items = page === '/library' ? [...all.values()] : page === '/queue' ? [...all.values()].filter(i=>choice(i.id).queued) : page === '/canon' ? [...all.values()].filter(i=>i.section === 'canon') : collectionItems(edition,[...all.values()],key);
+    const items = archived ? edition.items : page === '/library' ? [...all.values()] : page === '/queue' ? [...all.values()].filter(i=>choice(i.id).queued) : page === '/canon' ? [...all.values()].filter(i=>i.section === 'canon') : collectionItems(edition,key);
     const filtered = filterItems(items, Object.fromEntries(new URLSearchParams(location.search)));
     let contents;
     if (page === '/library') contents = libraryView(items);
     else if (page === '/cut') contents = (edition.cut || []).map(c=>`<article class="f-cut"><h3>${external(c.url,esc(c.title))}</h3><p>${esc(c.reason)}</p></article>`).join('');
-    else contents = `<div class="f-card-grid${['/home','/news'].includes(page) ? ' f-reading-grid' : ''}">${filtered.map(item=>card(item,['/home','/news'].includes(page))).join('')}</div>${!filtered.length ? '<div class="f-empty"><h2>No matches.</h2><p>Try another search or topic.</p></div>' : ''}`;
-    const title = {'/home':'Home','/news':'News','/video':'Video','/audio':'Audio','/playlists':'Playlists','/library':'Library','/queue':'Saved for later','/canon':'Archive','/cut':'Editorial decisions'}[page] || 'Home';
-    main.innerHTML = `<div class="f-browse"><div class="f-page-head"><h1 tabindex="-1">${archived ? formatDate(edition.date) : title}</h1>${page === '/library' ? link('/subjects/machine-learning','Learn archive ↗') : `<span>Updated ${formatDate(edition.date)}</span>`}</div>${page === '/cut' ? '' : filters(page === '/library' ? libraryItems(items,state,new URLSearchParams(location.search).get('view') || 'valuable') : items)}${contents}</div>`;
+    else if (page === '/video') contents = videoView(filtered);
+    else contents = `<div class="f-card-grid${['/home','/news','/papers','/topics'].includes(page) ? ' f-reading-grid' : ''}">${filtered.map(item=>card(item,true)).join('')}</div>${!filtered.length ? noMatches : ''}`;
+    const title = {'/home':'Home','/news':'News','/papers':'Papers','/topics':'Topics','/video':'Video','/library':'Library','/queue':'Saved for later','/canon':'Archive','/cut':'Editorial decisions'}[page] || 'Home';
+    main.innerHTML = `<div class="f-browse"><div class="f-page-head"><h1 tabindex="-1">${archived ? formatDate(edition.date) : title}</h1>${page === '/library' ? link('/subjects/machine-learning','Learn archive ↗') : `<span>Updated ${formatDate(edition.date)}</span>`}</div>${page === '/cut' ? '' : filters(page === '/library' ? libraryItems(items,state,new URLSearchParams(location.search).get('view') || 'valuable') : items,page)}${contents}</div>`;
   }
   if (!PUBLIC) {
     main.insertAdjacentHTML('afterbegin',`<span class="sr-only" role="status" data-feed-sync-status>${esc(sync.status)}</span><p class="f-notice f-save-notice" data-save-notice hidden></p>`);
